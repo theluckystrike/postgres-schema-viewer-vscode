@@ -1,0 +1,323 @@
+{
+  "name": "zovo-postgres-schema-viewer",
+  "displayName": "PostgreSQL Dump & Schema View",
+  "description": "Inspect schema.sql, pg_dump.sql, *.pg.sql, *.psql and migrations/*.sql PostgreSQL files in VS Code: CREATE TABLE, INDEX, VIEW, TRIGGER and RLS POLICY explorer, foreign-key relationships, column constraint matrix and static migration or security findings, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/postgres-schema-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/postgres-schema-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/postgres-schema-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "postgresql",
+    "postgres",
+    "pg_dump",
+    "schema",
+    "sql",
+    "migrations",
+    "rls",
+    "erd"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-pgview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-pgview.viewer",
+        "displayName": "PostgreSQL Dump & Schema View",
+        "selector": [
+          {
+            "filenamePattern": "schema.sql"
+          },
+          {
+            "filenamePattern": "pg_dump.sql"
+          },
+          {
+            "filenamePattern": "*.pg.sql"
+          },
+          {
+            "filenamePattern": "*.psql"
+          },
+          {
+            "filenamePattern": "**/migrations/*.sql"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoPgview.openWith",
+        "title": "Open in PostgreSQL Dump & Schema View",
+        "category": "PostgreSQL Dump & Schema View",
+        "icon": "$(symbol-structure)"
+      },
+      {
+        "command": "zovoPgview.openSample",
+        "title": "Open the Sample PostgreSQL Schema",
+        "category": "PostgreSQL Dump & Schema View"
+      },
+      {
+        "command": "zovoPgview.openWalkthrough",
+        "title": "Get Started",
+        "category": "PostgreSQL Dump & Schema View"
+      },
+      {
+        "command": "zovoPgview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "PostgreSQL Dump & Schema View"
+      },
+      {
+        "command": "zovoPgview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "PostgreSQL Dump & Schema View"
+      },
+      {
+        "command": "zovoPgview.auditSchema",
+        "title": "Audit Postgres RLS and migration safety (Pro, 1 free try)",
+        "category": "PostgreSQL Dump & Schema View"
+      },
+      {
+        "command": "zovoPgview.diffSchemas",
+        "title": "Compare two PostgreSQL schema dumps (Pro, 1 free try)",
+        "category": "PostgreSQL Dump & Schema View"
+      },
+      {
+        "command": "zovoPgview.exportErdDoc",
+        "title": "Export Mermaid ERD and schema dictionary (Pro, 1 free try)",
+        "category": "PostgreSQL Dump & Schema View"
+      },
+      {
+        "command": "zovoPgview.zovoPro.auditSchema",
+        "title": "Zovo Pro: Audit Postgres RLS and migration safety"
+      },
+      {
+        "command": "zovoPgview.zovoPro.diffSchemas",
+        "title": "Zovo Pro: Compare two PostgreSQL schema dumps"
+      },
+      {
+        "command": "zovoPgview.zovoPro.exportErdDoc",
+        "title": "Zovo Pro: Export Mermaid ERD and schema dictionary"
+      },
+      {
+        "command": "zovoPgview.zovoTitle.auditSchema",
+        "title": "Zovo Pro: Audit Postgres RLS and migration safety"
+      },
+      {
+        "command": "zovoPgview.zovoTitle.diffSchemas",
+        "title": "Zovo Pro: Compare two PostgreSQL schema dumps"
+      },
+      {
+        "command": "zovoPgview.zovoTitle.exportErdDoc",
+        "title": "Zovo Pro: Export Mermaid ERD and schema dictionary"
+      },
+      {
+        "command": "zovoPgview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPgview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPgview.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPgview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPgview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPgview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoPgview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoPgview.zovoTitle.auditSchema",
+          "when": "activeCustomEditorId == 'zovo-pgview.viewer' && config.zovoPgview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPgview.zovoTitle.diffSchemas",
+          "when": "activeCustomEditorId == 'zovo-pgview.viewer' && config.zovoPgview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPgview.zovoTitle.exportErdDoc",
+          "when": "activeCustomEditorId == 'zovo-pgview.viewer' && config.zovoPgview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoPgview.openWith",
+          "when": "(resourceFilename =~ /^(schema\\.sql|pg_dump\\.sql|.*\\.pg\\.sql|.*\\.psql)$/i || resourcePath =~ /\\/migrations\\/[^\\/]+\\.sql$/i) && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoPgview.zovoPro.auditSchema",
+          "when": "(resourceFilename =~ /^(schema\\.sql|pg_dump\\.sql|.*\\.pg\\.sql|.*\\.psql)$/i || resourcePath =~ /\\/migrations\\/[^\\/]+\\.sql$/i) && !explorerResourceIsFolder && config.zovoPgview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoPgview.zovoPro.diffSchemas",
+          "when": "(resourceFilename =~ /^(schema\\.sql|pg_dump\\.sql|.*\\.pg\\.sql|.*\\.psql)$/i || resourcePath =~ /\\/migrations\\/[^\\/]+\\.sql$/i) && !explorerResourceIsFolder && config.zovoPgview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoPgview.zovoPro.exportErdDoc",
+          "when": "(resourceFilename =~ /^(schema\\.sql|pg_dump\\.sql|.*\\.pg\\.sql|.*\\.psql)$/i || resourcePath =~ /\\/migrations\\/[^\\/]+\\.sql$/i) && !explorerResourceIsFolder && config.zovoPgview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoPgview.auditSchema",
+          "when": "config.zovoPgview.showProTools"
+        },
+        {
+          "command": "zovoPgview.diffSchemas",
+          "when": "config.zovoPgview.showProTools"
+        },
+        {
+          "command": "zovoPgview.exportErdDoc",
+          "when": "config.zovoPgview.showProTools"
+        },
+        {
+          "command": "zovoPgview.zovoPro.auditSchema",
+          "when": "false"
+        },
+        {
+          "command": "zovoPgview.zovoPro.diffSchemas",
+          "when": "false"
+        },
+        {
+          "command": "zovoPgview.zovoPro.exportErdDoc",
+          "when": "false"
+        },
+        {
+          "command": "zovoPgview.zovoTitle.auditSchema",
+          "when": "false"
+        },
+        {
+          "command": "zovoPgview.zovoTitle.diffSchemas",
+          "when": "false"
+        },
+        {
+          "command": "zovoPgview.zovoTitle.exportErdDoc",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "PostgreSQL Dump & Schema View",
+      "properties": {
+        "zovoPgview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Files up to this size open in PostgreSQL Dump & Schema View."
+        },
+        "zovoPgview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Schema objects shown on one page."
+        },
+        "zovoPgview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (RLS and migration audit, schema diff and Mermaid ERD export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoPgview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 PostgreSQL schema files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoPgview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.pgview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoPgview.start",
+        "title": "Get started with PostgreSQL Dump & Schema View",
+        "description": "Inspect schema.sql, pg_dump.sql, *.pg.sql, *.psql and migrations/*.sql PostgreSQL files in VS Code offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a PostgreSQL schema or dump file",
+            "description": "Click any schema.sql, pg_dump.sql, *.pg.sql, *.psql or migrations/*.sql file in the Explorer, or run Open in PostgreSQL Dump & Schema View.\n[Open the sample PostgreSQL schema](command:zovoPgview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A PostgreSQL schema dump open in the inspector showing tables, indexes, views, triggers, RLS policies, foreign keys and static migration safety findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoPgview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
